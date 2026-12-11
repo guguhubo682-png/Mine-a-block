@@ -163,6 +163,7 @@ div.cr input{width:100%;accent-color:#5fd35f}
 .avg{font-size:9px;padding:2px 6px;border-bottom-width:2px}
 .avt{margin:4px;padding:5px;font-size:12px;border-width:2px}
 .avp{height:3px;margin:0 4px 4px;border-width:1px}
+.avm{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;background:#181818ee;border:2px solid #ffcf33;color:#ffcf33;font-weight:900;font-size:13px;box-shadow:0 0 0 2px #000}
 @keyframes avin{0%{opacity:0;transform:translate(-50%,-40px) scale(.8)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 @keyframes avout{to{opacity:0;transform:translate(-50%,-30px) scale(.85)}}
 @keyframes avbar{to{transform:scaleX(0)}}
@@ -839,7 +840,8 @@ function msgBox(t,sec){
  try{bp(784,.12,"square",.06,1047);setTimeout(()=>bp(1047,.16,"square",.06,1319),110)}catch(e){}
  let fim=0;const sai=()=>{if(fim)return;fim=1;d.classList.add("out");setTimeout(()=>d.remove(),300)};
  d.addEventListener("click",sai);setTimeout(sai,ms);
- const ate=Date.now()+ms,rel=()=>{if(!d.isConnected)return;const s=Math.max(0,Math.ceil((ate-Date.now())/1000));g.textContent="⛏️ AVISO · "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");setTimeout(rel,500)};rel();
+ const tm=document.createElement("div");tm.className="avm";d.appendChild(tm);
+ const ate=Date.now()+ms,rel=()=>{if(!d.isConnected)return;const s=Math.max(0,Math.ceil((ate-Date.now())/1000));tm.textContent="⏱ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");setTimeout(rel,500)};rel();
 }
 /* ===== ONLINE (Firebase Realtime Database) =====
    Para ativar: crie um projeto no Firebase, ative o "Realtime Database"
