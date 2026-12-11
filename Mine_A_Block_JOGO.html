@@ -784,6 +784,8 @@ mnUi();
 setInterval(()=>{if(!$("mn").hidden)return;if(dps()>0){hit(dps()/10);if(Math.random()<.04)pkSwing()}if(cmb&&performance.now()-lt>900){cmb=0;$("cb").textContent=""}},100);
 setInterval(()=>{ui();mnUi()},1500);setInterval(save,5000);
 document.addEventListener("visibilitychange",()=>save(true));
+["pagehide","beforeunload","blur"].forEach(n=>addEventListener(n,()=>save(true)));
+document.addEventListener("freeze",()=>save(true));
 </script>
 <script>
 /* ===== ID DO JOGADOR ===== */
