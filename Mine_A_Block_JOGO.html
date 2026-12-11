@@ -575,7 +575,7 @@ function fx(txt,x,y){const e=document.createElement("div");e.className="f";e.tex
  e.animate([{transform:"translate(-50%,0)",opacity:1},{transform:"translate(-50%,-50px)",opacity:0}],{duration:700}).onfinish=()=>e.remove()}
 function shade(h,b){const n=parseInt(h.slice(1),16),r=Math.min(255,(n>>16&255)*b)|0,g=Math.min(255,(n>>8&255)*b)|0,l=Math.min(255,(n&255)*b)|0;return`rgb(${r},${g},${l})`}
 /* partículas: um único canvas, sem criar elementos (bem mais leve) */
-const PC=document.createElement("canvas");PC.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:61";document.body.appendChild(PC);
+const PC=document.createElement("canvas");PC.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:61";PC.id="pcv";document.body.appendChild(PC);
 const pcx=PC.getContext("2d");let PA=[],pOn=0;
 let K=1;function pSize(){K=Math.min(1,520/innerWidth);PC.width=Math.ceil(innerWidth*K);PC.height=Math.ceil(innerHeight*K)}pSize();const stf=(a,b,c,d,e,f)=>pcx.setTransform(a*K,b*K,c*K,d*K,e*K,f*K);addEventListener("resize",pSize);
 function pAdd(p){p.t0=performance.now();PA.push(p);if(!pOn){pOn=1;requestAnimationFrame(pLoop)}}
@@ -822,6 +822,9 @@ document.addEventListener("freeze",()=>save(true));
 <input id="chn" maxlength="16" placeholder="Seu apelido" autocomplete="off"><div id="chl"></div>
 <div id="chs"><input id="chm" maxlength="120" placeholder="Mensagem" autocomplete="off"><button class="mcb" id="che">Enviar</button></div></div></div>
 <style>
+/* lobby/chat global: partículas e efeitos do bloco não podem vazar por cima */
+body:has(#lobby:not([hidden])) #pcv,body:has(#chat:not([hidden])) #pcv{display:none!important}
+body:has(#lobby:not([hidden])) #fx>:not(.ts),body:has(#chat:not([hidden])) #fx>:not(.ts){display:none!important}
 #lobby{position:fixed;inset:0;z-index:55;overflow:hidden;background:radial-gradient(circle at 50% 50%,#43307a,#0b0818 70%);color:#fff;font-family:monospace;text-align:center}
 #lobby[hidden]{display:none}
 #lbt{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:0;right:0;font-weight:900;font-size:18px;text-shadow:0 3px 0 #000}
