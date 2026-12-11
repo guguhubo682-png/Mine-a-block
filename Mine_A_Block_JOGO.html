@@ -823,6 +823,8 @@ document.addEventListener("freeze",()=>save(true));
 <div id="chs"><input id="chm" maxlength="120" placeholder="Mensagem" autocomplete="off"><button class="mcb" id="che">Enviar</button></div></div></div>
 <style>
 /* lobby/chat global: partículas e efeitos do bloco não podem vazar por cima */
+body:has(#lobby:not([hidden])) #app,body:has(#chat:not([hidden])) #app{visibility:hidden}
+#chat{background:#0b0b12!important}
 body:has(#lobby:not([hidden])) #pcv,body:has(#chat:not([hidden])) #pcv{display:none!important}
 body:has(#lobby:not([hidden])) #fx>:not(.ts),body:has(#chat:not([hidden])) #fx>:not(.ts){display:none!important}
 #lobby{position:fixed;inset:0;z-index:55;overflow:hidden;background:radial-gradient(circle at 50% 50%,#43307a,#0b0818 70%);color:#fff;font-family:monospace;text-align:center}
