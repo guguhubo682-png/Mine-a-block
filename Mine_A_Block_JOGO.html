@@ -296,7 +296,7 @@ let lastSv=0,sbT=Date.now();
 const sidb=(m,v)=>new Promise(ok=>{try{const r=indexedDB.open("mina_save",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>{const db=r.result,t=db.transaction("k",m==="get"?"readonly":"readwrite"),st=t.objectStore("k"),q=m==="get"?st.get("s"):st.put(v,"s");t.oncomplete=()=>{db.close();ok(q.result)};t.onerror=t.onabort=()=>{db.close();ok()}};r.onerror=()=>ok()}catch(e){ok()}});
 function save(force){S.t=Date.now();let j="";try{j=JSON.stringify(S);localStorage.setItem("mina1",j);localStorage.setItem("mina1b",j)}catch(e){}lastSv=S.t;
  if((force||S.t-sbT>8000)&&(S.tot>0||S.de>0||S.cl>0)){sbT=S.t;sidb("set",j||JSON.stringify(S))}}
-const rbm=()=>1+(S.rs||0)*.25,rbNeed=()=>40+20*(S.rb||0),enl=k=>(S.en&&S.en[k])||0,dmg=()=>(1+S.p*1.2)*(1+enl("ef")*.25),dps=()=>S.h*2*(1+enl("vl")*.25),fort=()=>1+enl("fo")*.15,critMul=()=>3+enl("af")*.5,luck=()=>1+S.l*.25,critCh=()=>Math.min(.6,.05+S.c*.03);
+const rbm=()=>1+(S.rs||0)*.25,rbNeed=()=>40+20*(S.rb||0),enl=k=>(S.en&&S.en[k])||0,dmg=()=>(1+S.p*1.2)*(1+enl("ef")*.25)*(1+Math.max(0,pt()-5)*.25),dps=()=>S.h*2*(1+enl("vl")*.25),fort=()=>1+enl("fo")*.15,critMul=()=>3+enl("af")*.5,luck=()=>1+S.l*.25,critCh=()=>Math.min(.6,.05+S.c*.03);
 function fmt(n){return n>=1e9?(n/1e9).toFixed(1)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":(Math.round(n*10)/10).toString()}
 const $=id=>document.getElementById(id);
 const gen=(w,h,f)=>Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>f(x,y)).join(""));
@@ -324,10 +324,10 @@ function ico(n,c,cl){
  return _ic[k]=`<svg class="ic ${cl||""}" viewBox="0 0 ${R[0].length} ${R.length}" shape-rendering="crispEdges">${s}</svg>`}
 const IK={p:"pick",h:"helper",l:"clover",c:"tnt"};
 let snd=1,AC,cmb=0,lt=0;
-const PK=[["Madeira","#a9743a"],["Pedra","#8a8a8a"],["Ferro","#e6e0d8"],["Ouro","#f6c933"],["Diamante","#3ee6e0"],["Netherita","#4a3b46"]];
-const pt=()=>Math.min(5,Math.floor(S.p/5));
+const PK=[["Madeira","#a9743a"],["Pedra","#8a8a8a"],["Ferro","#e6e0d8"],["Ouro","#f6c933"],["Diamante","#3ee6e0"],["Netherita","#4a3b46"],["Ametista","#a66be0"],["Bronze","#c07a3a"],["Cobalto","#2f6fe0"],["Manyullyn","#7b3fa8"],["Manasteel","#5aa8ff"],["Terrasteel","#4fd13a"],["Dracônio","#8a2be2"],["Dracônio Desperto","#ff7a1a"],["Matéria Escura","#2a1840"],["Matéria Vermelha","#c4142c"],["Neutrônio","#b8c4cc"],["Infinito","#f4f4ff"]];
+const pt=()=>S.p<30?Math.floor(S.p/5):Math.min(PK.length-1,5+Math.floor((S.p-25)/3));
 function pkSVG(c){let r="";[[4,2],[5,2],[6,2],[7,2],[8,2],[9,2],[10,3],[11,4],[12,5],[13,6],[14,7],[3,3],[2,4]].forEach(p=>r+=`<rect x="${p[0]}" y="${p[1]}" width="1" height="2" fill="${c}"/>`);for(let i=0;i<10;i++)r+=`<rect x="${1+i}" y="${14-i}" width="2" height="1" fill="#6b4423"/>`;return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" width="100%" height="100%">${r}</svg>`}
-function setPk(){const t=pt();$("pk").innerHTML=ico("pick",PK[t][1],"fill");$("pk").style.display=S.p>0?"block":"none";setPk.t=t}
+function setPk(){const t=pt();$("pk").innerHTML=ico("pick",PK[t][1],"fill");$("pk").style.display=S.p>0?"block":"none";$("pk").style.filter=pt()===PK.length-1?"drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px #c06bff)":"";setPk.t=t}
 function pkSwing(){const e=$("pk");if(e.style.display==="none")return;e.animate([{transform:"rotate(-8deg)"},{transform:"rotate(40deg)",offset:.45},{transform:"rotate(-8deg)"}],{duration:160})}
 function equip(){const o=setPk.t,e=$("pk"),was=e.style.display==="none";setPk();e.animate([{transform:"translateY(-70px) rotate(-140deg) scale(1.8)",opacity:0},{opacity:1,offset:.6},{transform:"rotate(-8deg) scale(1)",opacity:1}],{duration:600});if(was||o!==pt()){banner("⛏️ Picareta de "+PK[pt()][0]+"!");flash();bp(500,.4,"triangle",.09,1500)}else bp(600,.1,"square",.05,900)}
 const BI=[
