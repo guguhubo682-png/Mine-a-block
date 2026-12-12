@@ -550,13 +550,14 @@ const t0=performance.now();
   x.globalAlpha=1;x.fillStyle="#000";x.fillRect(0,0,W,H*.08);x.fillRect(0,H*.92,W,H*.08);
   if(t<25)requestAnimationFrame(frame);else{o.remove();MUS.pause();cutT=0;inCut=false;lt=0}
  })(t0)}
-const EV=[{k:"ouro",n:"Chuva de Ouro",e:"💰",c:"#ffd23b",m:2},{k:"raio",n:"Tempestade",e:"⚡",c:"#7fd4ff",m:3},{k:"meteoro",n:"Meteoros",e:"☄️",c:"#ff6a2a",m:5},{k:"galaxia",n:"Galáxia",e:"🌌",c:"#c07cff",m:10},{k:"sorte",n:"Hora da Sorte",e:"🍀",c:"#3fbf6a",m:2},{k:"nevasca",n:"Nevasca",e:"❄️",c:"#bfe9ff",m:2},{k:"tsunami",n:"Tsunami",e:"🌊",c:"#2f9bff",m:3},{k:"arcoiris",n:"Arco-íris",e:"🌈",c:"#ff8ad8",m:4},{k:"vulcao",n:"Vulcão",e:"🌋",c:"#ff4a1a",m:6},{k:"diamante",n:"Chuva de Diamantes",e:"💎",c:"#5ff0ff",m:8},{k:"eclipse",n:"Eclipse",e:"🌑",c:"#8a6bff",m:12},{k:"supernova",n:"Supernova",e:"💥",c:"#fff27a",m:20}];
+const EV=[{k:"ouro",n:"Chuva de Ouro",e:"💰",c:"#ffd23b",m:2},{k:"raio",n:"Tempestade",e:"⚡",c:"#7fd4ff",m:3},{k:"meteoro",n:"Meteoros",e:"☄️",c:"#ff6a2a",m:5},{k:"galaxia",n:"Galáxia",e:"🌌",c:"#c07cff",m:10},{k:"sorte",n:"Hora da Sorte",e:"🍀",c:"#3fbf6a",m:2},{k:"nevasca",n:"Nevasca",e:"❄️",c:"#bfe9ff",m:2},{k:"tsunami",n:"Tsunami",e:"🌊",c:"#2f9bff",m:3},{k:"arcoiris",n:"Arco-íris",e:"🌈",c:"#ff8ad8",m:4},{k:"vulcao",n:"Vulcão",e:"🌋",c:"#ff4a1a",m:6},{k:"diamante",n:"Chuva de Diamantes",e:"💎",c:"#5ff0ff",m:8},{k:"eclipse",n:"Eclipse",e:"🌑",c:"#8a6bff",m:12},{k:"supernova",n:"Supernova",e:"💥",c:"#fff27a",m:20},{k:"doce",n:"Chuva de Doces",e:"🍬",c:"#ff9ecf",m:2},{k:"toxica",n:"Tóxica",e:"☣️",c:"#9dff2f",m:3},{k:"fantasma",n:"Fantasma",e:"👻",c:"#dfe8ff",m:4},{k:"aurora",n:"Aurora",e:"✨",c:"#4dffc3",m:5},{k:"radio",n:"Radioativa",e:"☢️",c:"#d8ff00",m:7},{k:"cristal",n:"Cristalina",e:"🔮",c:"#d46bff",m:9},{k:"dragao",n:"Sopro do Dragão",e:"🐉",c:"#ff2f5e",m:15},{k:"buraco",n:"Buraco Negro",e:"🕳️",c:"#5b2bd6",m:25}];
 const ativos={};
 const multEv=()=>EV.reduce((m,v)=>m*(cur.mut[v.k]?v.m:1),1);
 function mtUi(){const l=EV.filter(v=>cur.mut[v.k]),on=EV.filter(v=>ativos[v.k]>Date.now());
  $("mt").textContent=l.length?l.map(v=>v.e).join("")+" Bônus x"+multEv():"";
  $("evs").textContent=on.map(v=>v.e+" "+Math.ceil((ativos[v.k]-Date.now())/1000)+"s").join("  ");
  if(l.length)$("block").style.boxShadow=l.map((v,i)=>"0 0 "+(25+i*8)+"px "+(6+i*7)+"px "+v.c).join(",");else $("block").style.boxShadow=""}
+setInterval(()=>{if(inCut||!cur||document.hidden||!$("mn").hidden)return;const n=EV.slice(-8);let r=Math.random()*n.reduce((a,v)=>a+1/v.m,0);spawnEv(n.find(v=>(r-=1/v.m)<=0)||n[0])},240000);
 function spawnEv(v){ativos[v.k]=Date.now()+60000;banner(v.e+" "+v.n+"!");flash();bp(200,.8,"sawtooth",.08,900);mtUi()}
 setInterval(()=>{if(inCut||!cur)return;mtUi();EV.forEach(v=>{const alvo=cur;if(!(ativos[v.k]>Date.now())||alvo.mut[v.k]||Math.random()>.5)return;
  const r=$("block").getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height/2,e=document.createElement("div");
